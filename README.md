@@ -5,6 +5,53 @@ Summer Practice DevOps week. It ships **fully working and green**. Your job for
 the week is to build the **DevOps around it** (CI, PR/review flow, containers,
 delivery, versioned releases), not to build or restyle the app.
 
+## Start here — create your team repo
+
+**Do this once per pair, before anything else.** You work in your *own copy* of
+this template inside the `issa-summer-practice-2026` organization — you never
+push to this shared template itself.
+
+1. **One teammate creates the repo from this template.** On this repo's page,
+   click **Use this template ▸ Create a new repository**, then set:
+   - **Owner:** `issa-summer-practice-2026`
+   - **Repository name:** `team-XX-cluster` (your team number, e.g.
+     `team-01-cluster`)
+   - **Visibility: Public** — required; this is what keeps Actions, GHCR, and
+     Releases free.
+   - Click **Create repository**.
+
+   *Can't choose the org as the owner? Ask a mentor to add you to the org with
+   repo-creation rights (or to create the repo for you).*
+
+2. **Add your teammate as a collaborator.** In the new repo go to
+   **Settings ▸ Collaborators ▸ Add people** and add your partner with
+   **Write** access. Both of you need write to push branches, open PRs, and
+   review each other's work.
+
+3. **Both teammates clone it and set your identity:**
+   ```bash
+   git clone https://github.com/issa-summer-practice-2026/team-XX-cluster.git
+   cd team-XX-cluster
+   git config user.name  "Your Name"
+   git config user.email "you@example.com"   # the email on your GitHub account
+   ```
+   Using your GitHub email is what makes your commits and reviews show up under
+   **Insights ▸ Contributors**.
+
+4. **Confirm it runs green** (details in [Quick start](#quick-start-recommended)
+   below):
+   ```bash
+   python scripts/dev.py setup
+   python scripts/dev.py test
+   python scripts/dev.py run      # then open http://localhost:8000
+   ```
+
+5. **Make your first commit.** Add both names to the [Team](#team) section
+   below, commit, and push — that's everyone's first push done.
+
+> Leave `main` unprotected for now — you'll add branch protection on
+> **Tuesday**, once your CI pipeline exists.
+
 <!-- STATUS BADGES — add your CI + release badges here once the pipeline exists:
 [![CI](https://github.com/<owner>/<repo>/actions/workflows/ci.yml/badge.svg)](../../actions)
 [![Release](https://img.shields.io/github/v/release/<owner>/<repo>)](../../releases)
